@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Walentynka 💙</title>
+
+<style>
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #cce5ff, #e6f2ff);
+  }
+
+  /* KOTKI W TLE */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: url("https://placekitten.com/800/800");
+    background-size: cover;
+    background-position: center;
+    opacity: 0.25;
+    z-index: -1;
+  }
+
+  .card {
+    position: relative;
+    background: rgba(255,255,255,0.95);
+    padding: 35px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 15px 35px rgba(0,0,0,.2);
+    max-width: 340px;
+    margin: auto;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+  }
+
+  h1 {
+    color: #0066cc;
+    margin-bottom: 25px;
+  }
+
+  button {
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 18px;
+  }
+
+  .yes {
+    background: #0066cc;
+    color: white;
+    padding: 18px 46px;
+    font-size: 24px;
+    margin: 15px;
+  }
+
+  .no {
+    background: #ccc;
+    padding: 8px 14px;
+    font-size: 14px;
+    position: fixed;
+  }
+
+  /* SERDUSZKA */
+  .heart {
+    position: fixed;
+    bottom: -30px;
+    font-size: 20px;
+    animation: fly 6s linear forwards;
+    pointer-events: none;
+  }
+
+  @keyframes fly {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-110vh); opacity: 0; }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>Kasia, czy zostaniesz moją walentynką? 💙</h1>
+  <button class="yes" onclick="yesClick()">TAK 💙</button>
+  <button class="no" id="noBtn">Nie</button>
+</div>
+
+<script>
+  // UCIEKAJĄCE "NIE" — STABILNE
+  const noBtn = document.getElementById("noBtn");
+
+  function moveNo() {
+    const maxX = window.innerWidth - noBtn.offsetWidth;
+    const maxY = window.innerHeight - noBtn.offsetHeight;
+    noBtn.style.left = Math.random() * maxX + "px";
+    noBtn.style.top = Math.random() * maxY + "px";
+  }
+
+  moveNo();
+  noBtn.addEventListener("mouseover", moveNo);
+  noBtn.addEventListener("touchstart", moveNo);
+
+  // PO KLIKNIĘCIU TAK
+  function yesClick() {
+    document.body.innerHTML = `
+      <div style="
+        height:100vh;
+        display:flex;
+        flex-direction:column;
+        justify-content:center;
+        align-items:center;
+        background:linear-gradient(135deg,#cce5ff,#e6f2ff);
+        font-family:Arial;
+        text-align:center;
+      ">
+        <h1 style="color:#0066cc;">UDAŁO SIĘ!!! 💙🐱💙</h1>
+        <p>Kasia powiedziała TAK 😍</p>
+      </div>
+    `;
+  }
+
+  // LATAJĄCE SERCA — BEZ BŁĘDÓW
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.textContent = "💗";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = 16 + Math.random() * 20 + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+  }
+
+  setInterval(createHeart, 350);
+</script>
+
+</body>
+</html>
